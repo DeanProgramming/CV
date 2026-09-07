@@ -203,6 +203,18 @@
     const compactNav = $(SELECTORS.compactNav);
     let framePending = false;
 
+    const setCompactNavVisibility = (isVisible) => {
+      if (!compactNav) {
+        return;
+      }
+
+      document.body.classList.toggle("show-compact-nav", isVisible);
+      compactNav.setAttribute("aria-hidden", String(!isVisible));
+      compactNav.inert = !isVisible;
+    };
+
+    setCompactNavVisibility(false);
+
     const update = () => {
       const documentElement = document.documentElement;
       const scrollTop = documentElement.scrollTop || document.body.scrollTop;
@@ -219,9 +231,9 @@
         const isShown = document.body.classList.contains("show-compact-nav");
 
         if (!isShown && window.scrollY > ENTER_Y) {
-          document.body.classList.add("show-compact-nav");
+          setCompactNavVisibility(true);
         } else if (isShown && window.scrollY < EXIT_Y) {
-          document.body.classList.remove("show-compact-nav");
+          setCompactNavVisibility(false);
         }
       }
 

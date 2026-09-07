@@ -10,7 +10,7 @@
       name="description"
       content="Dean Holland is a full-stack .NET developer building secure, user-focused ASP.NET Core products with C#, Razor, SQL Server, JavaScript, testing and Azure."
     />
-    <meta name="theme-color" content="#d52349" />
+    <meta name="theme-color" content="#17181d" />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:type" content="website" />
@@ -67,29 +67,37 @@
 
     <header id="about" class="site-header">
       <div class="container hero">
-        <p class="eyebrow">Software Engineer at Highlight Games</p>
-        <h1>
-          Dean Holland
-          <span>Full-Stack .NET Developer</span>
-        </h1>
+        <div class="hero-intro">
+          <p class="eyebrow hero-status">
+            <span aria-hidden="true"></span>
+            Software Engineer at Highlight Games
+          </p>
+          <h1>
+            Dean Holland
+            <span>Full-Stack .NET Developer</span>
+          </h1>
 
-        <p class="hero-summary">
-          I build responsive, data-driven interfaces in my commercial role and
+          <p class="hero-summary">          
+            I build responsive, data-driven interfaces in my commercial role and
           ship complete ASP.NET Core applications independently—from secure
           authentication and SQL-backed domain logic to automated tests, CI/CD
           and Azure deployment.
-        </p>
+          </p>
 
-        <ul class="technology-list hero-technologies" aria-label="Core technologies">
-          <li>C#</li>
-          <li>.NET</li>
-          <li>ASP.NET Core</li>
-          <li>Razor</li>
-          <li>EF Core</li>
-          <li>SQL Server</li>
-          <li>JavaScript</li>
-          <li>Azure</li>
-        </ul>
+          <ul
+            class="technology-list hero-technologies"
+            aria-label="Core technologies"
+          >
+            <li>C#</li>
+            <li>.NET</li>
+            <li>ASP.NET Core</li>
+            <li>Razor</li>
+            <li>EF Core</li>
+            <li>SQL Server</li>
+            <li>JavaScript</li>
+            <li>Azure</li>
+          </ul>
+        </div>
 
         <nav class="site-nav" aria-label="Primary navigation">
           <ul>
@@ -134,7 +142,7 @@
       </div>
     </header>
 
-    <div id="compact-nav" aria-label="Compact navigation">
+    <div id="compact-nav" aria-label="Compact navigation" aria-hidden="true" inert>
       <div class="container compact-inner">
         <a class="brand" href="#about">Dean Holland</a>
 
@@ -160,8 +168,8 @@
             <p class="eyebrow">Featured case study</p>
             <h2 id="flagship-heading">InTakeWise</h2>
             <p>
-              The clearest example of how I design, build, secure, test and
-              deploy a complete product.
+              A portfolio project built like a product: secure user boundaries,
+              guarded AI workflows, automated tests and repeatable delivery.
             </p>
           </header>
 
@@ -479,7 +487,7 @@
           <div class="grid project-grid">
             <article class="card project-card">
               <a
-                href="https://expensetracker-deanh.azurewebsites.net/Expenses"
+                href="https://expensetracker-deanh.azurewebsites.net/Demo"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="card-media"
@@ -510,6 +518,25 @@
                   <li>Chart.js</li>
                 </ul>
 
+                <dl class="proof-grid" aria-label="Project evidence">
+                    <div>
+                      <dt>20</dt>
+                      <dd>automated tests</dd>
+                    </div>
+                    <div>
+                      <dt>Read-only</dt>
+                      <dd>recruiter demo</dd>
+                    </div>
+                    <div>
+                      <dt>CI/CD</dt>
+                      <dd>GitHub Actions</dd>
+                    </div>
+                    <div>
+                      <dt>Azure</dt>
+                      <dd>live deployment</dd>
+                    </div>
+                  </dl>
+
                 <p class="project-overview">
                   Secure expense management with user accounts, validated CRUD
                   workflows and monthly spending dashboards.
@@ -526,7 +553,7 @@
 
                 <div class="actions">
                   <a
-                    href="https://expensetracker-deanh.azurewebsites.net/Expenses"
+                    href="https://expensetracker-deanh.azurewebsites.net/Demo"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="button"
@@ -579,6 +606,21 @@
                   <li>JavaScript</li>
                   <li>Unit tests</li>
                 </ul>
+                
+                <dl class="proof-grid proof-grid-three " aria-label="Project evidence">
+                    <div>
+                      <dt>10</dt>
+                      <dd>automated tests</dd>
+                    </div>  
+                    <div>
+                      <dt>CI/CD</dt>
+                      <dd>GitHub Actions</dd>
+                    </div>
+                    <div>
+                      <dt>Azure</dt>
+                      <dd>live deployment</dd>
+                    </div>
+                  </dl>
 
                 <p class="project-overview">
                   Combines live weather, multi-day forecast analysis and
@@ -757,7 +799,7 @@
           </div>
 
           <details class="project-archive">
-            <summary>Earlier smaller note worthy project and experiments</summary>
+            <summary>Earlier projects and technical experiments</summary>
             <div class="archive-grid">
               <a
                 href="https://github.com/DeanProgramming/ToDoListApplication"
@@ -831,12 +873,7 @@
       <footer id="contact" class="site-footer">
         <div class="container contact-panel">
           <div>
-            <p class="eyebrow">Contact</p>
-            <h2>Want the complete picture?</h2>
-            <p>
-              My CV covers the full employment history. GitHub contains the code
-              and documentation behind the projects shown here.
-            </p>
+            <p class="eyebrow" style="font-size: 30px;">Contact</p> 
           </div>
           <div class="actions contact-actions">
             <a class="button" href="mailto:Holland.d@hotmail.co.uk">Email me</a>
@@ -849,7 +886,7 @@
               Open CV
             </a>
             <a
-              class="text-link light"
+              class="button alt"
               href="https://www.linkedin.com/in/dean-holland/"
               target="_blank"
               rel="noopener noreferrer"
@@ -857,7 +894,7 @@
               LinkedIn
             </a>
             <a
-              class="text-link light"
+              class="button alt"
               href="https://github.com/DeanProgramming"
               target="_blank"
               rel="noopener noreferrer"
