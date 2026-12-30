@@ -126,6 +126,7 @@ p {
   transform: translateY(0);
 }
 
+#main-content,
 #flagship,
 #experience,
 #projects,
@@ -621,7 +622,7 @@ p.project-overview {
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
-  justify-self: center; 
+  justify-self: center;
   justify-content: center;
   width: inherit;
 }
@@ -690,14 +691,17 @@ p.project-overview {
 }
 
 .featured-video-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
   align-self: stretch;
+  min-width: 0;
   min-height: 100%;
   border-right: 1px solid var(--border);
+  background: #393939;
 }
 
 .featured-video {
-  position: sticky;
-  top: calc(var(--compact-nav-height) + 1rem);
   width: 100%;
   aspect-ratio: 1190 / 952;
   object-fit: contain;
@@ -713,32 +717,28 @@ p.project-overview {
   min-width: 0;
 }
 
-.project-heading {
-  padding: 1.35rem 1.45rem 1rem;
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-  background: #fff;
+.featured-copy {
+  align-self: center;
+  padding-top: 1.25rem;
 }
 
-.project-heading .project-badge {
-  margin-right: auto;
-  margin-left: auto;
+.intakewise-title {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
 }
 
 .featured-logo {
-  width: 100%;
-  max-width: 25rem;
-  max-height: 8rem;
-  margin: 0.4rem auto 0;
+  flex-shrink: 0;
+  width: clamp(4.25rem, 7vw, 5.5rem);
+  height: auto;
   object-fit: contain;
-}
-
-.featured-copy {
-  padding-top: 1.25rem;
 }
 
 .featured-copy h3 {
   font-size: clamp(1.45rem, 2.6vw, 2rem);
+  text-align: left;
+  text-wrap: balance;
 }
 
 .featured-lead {
@@ -756,6 +756,7 @@ p.project-overview {
 
 .proof-grid div {
   min-width: 0;
+  overflow-wrap: anywhere;
   padding: 0.75rem 0.55rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -778,6 +779,15 @@ p.project-overview {
   line-height: 1.2;
 }
 
+.proof-grid dd a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+}
+
+.proof-grid dd a:hover {
+  color: var(--accent);
+}
+
 .launch-note {
   margin: 1rem 0;
   padding: 0.85rem 0.95rem;
@@ -793,26 +803,101 @@ p.project-overview {
 }
 
 /* -----------------------------
-   Collapsible details
+   InTakeWise case study
 ----------------------------- */
-.collapsible {
-  height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: height 0.32s ease, opacity 0.2s ease;
+.engineering-notes {
+  border-top: 1px solid var(--border);
+  scroll-margin-top: var(--scroll-offset);
 }
 
-.collapsible.is-open {
-  opacity: 1;
+.engineering-notes summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem clamp(1.15rem, 3vw, 2rem);
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.collapsible p,
-.collapsible ul {
-  margin-bottom: 0.9rem;
+.engineering-notes summary::-webkit-details-marker {
+  display: none;
 }
 
-.collapsible p:first-child {
-  margin-top: 0.35rem;
+.engineering-notes summary:hover,
+.engineering-notes summary:focus-visible {
+  background: var(--accent-soft);
+}
+
+.engineering-notes summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.engineering-notes .eyebrow {
+  display: block;
+  margin: 0 0 0.3rem;
+}
+
+.engineering-notes svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.engineering-notes[open] svg {
+  transform: rotate(180deg);
+}
+
+.engineering-body {
+  padding: 0 clamp(1.15rem, 3vw, 2rem) 1.3rem;
+}
+
+.engineering-body > p:first-child { 
+  margin: 0 0 1.4rem;
+  font-size: 1.12rem;
+}
+
+.engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--border);
+}
+
+.engineering-grid section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.engineering-grid h4 {
+  margin: 0;
+  font-size: 1.17rem;
+  line-height: 1.25;
+}
+
+.engineering-grid p {
+  margin: 0.5rem 0;
+  color: #464243;
+}
+
+.engineering-grid .text-link {
+  margin-top: auto;
+}
+
+.engineering-tests {
+  margin: 1rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.engineering-tests a {
+  font-weight: 700;
 }
 
 /* -----------------------------
@@ -826,14 +911,17 @@ p.project-overview {
   margin-top: 1.2rem;
 }
 
+.featured-actions {
+  margin-top: 0;
+}
+
 .project-card .actions,
 .experience-card .actions {
   margin-top: auto;
   padding-top: 1.15rem;
 }
 
-.button,
-button.toggle-button {
+.button {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -852,8 +940,7 @@ button.toggle-button {
   transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
-.button:hover,
-button.toggle-button:hover {
+.button:hover {
   color: #fff;
   background: var(--accent-hover);
   transform: translateY(-1px);
@@ -865,10 +952,6 @@ button.toggle-button:hover {
 
 .button.alt:hover {
   background: #3a3537;
-}
-
-button.toggle-button {
-  margin-top: 0.15rem;
 }
 
 .text-link {
@@ -984,6 +1067,10 @@ button.toggle-button {
   line-height: 1.05;
 }
 
+.site-footer .eyebrow {
+  font-size: 1.875rem;
+}
+
 .site-footer p:not(.eyebrow) {
   max-width: 42rem;
   margin: 1rem 0 0;
@@ -1041,6 +1128,19 @@ button.toggle-button {
 /* -----------------------------
    Responsive layout
 ----------------------------- */
+@media (min-width: 821px) and (max-width: 1130px) {
+  .proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 621px) and (max-width: 1040px) {
+  .featured-video {
+    max-height: 36rem;
+    background: #393939;
+  }
+}
+
 @media (max-width: 1040px) {
   .featured-split {
     grid-template-columns: 1fr;
@@ -1050,10 +1150,6 @@ button.toggle-button {
     min-height: auto;
     border-right: 0;
     border-bottom: 1px solid var(--border);
-  }
-
-  .featured-video {
-    position: static;
   }
 
   .archive-grid {
@@ -1066,7 +1162,8 @@ button.toggle-button {
     --scroll-offset: 76px;
   }
 
-  .grid {
+  .grid,
+  .engineering-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1162,7 +1259,7 @@ button.toggle-button {
   }
 
   #compact-nav .compact-inner {
-    justify-content: center; 
+    justify-content: center;
     padding-left: 0;
     padding-right: 0;
   }
@@ -1196,14 +1293,6 @@ button.toggle-button {
 
   .card-body {
     padding: 1.15rem;
-  }
-
-  .project-heading {
-    padding: 1.15rem;
-  }
-
-  .featured-logo {
-    max-height: 6rem;
   }
 
   .proof-grid {
@@ -1291,15 +1380,10 @@ button.toggle-button {
 
 @media (forced-colors: active) {
   .button,
-  button.toggle-button,
+  .engineering-notes summary,
   .project-badge,
   .technology-list li,
   .role-focus {
     border: 1px solid ButtonText;
   }
-}
-
-.proof-grid-three {
-  display: flex !important;
-  align-self: center !important;
 }
