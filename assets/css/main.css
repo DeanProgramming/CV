@@ -467,6 +467,11 @@ body.show-compact-nav #compact-nav {
   gap: 1.6rem;
 }
 
+/* Opening one example should leave the neighbouring controls in place. */
+.project-grid {
+  align-items: start;
+}
+
 .card {
   overflow: hidden;
   border: 1px solid var(--border);
@@ -543,7 +548,7 @@ body.show-compact-nav #compact-nav {
 .card-media > img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.28s ease, opacity 0.28s ease;
 }
 
@@ -717,27 +722,28 @@ p.project-overview {
   min-width: 0;
 }
 
-.featured-copy {
-  align-self: center;
-  padding-top: 1.25rem;
-}
-
-.intakewise-title {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
+.project-heading {
+  padding: 1.35rem 1.45rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  background: var(--surface);
 }
 
 .featured-logo {
-  flex-shrink: 0;
-  width: clamp(4.25rem, 7vw, 5.5rem);
-  height: auto;
+  display: block;
+  width: auto;
+  height: 8rem;
+  margin: 0.4rem auto 0;
   object-fit: contain;
+}
+
+.featured-copy {
+  padding-top: 1.25rem;
 }
 
 .featured-copy h3 {
   font-size: clamp(1.45rem, 2.6vw, 2rem);
-  text-align: left;
+  text-align: center;
   text-wrap: balance;
 }
 
@@ -803,11 +809,18 @@ p.project-overview {
 }
 
 /* -----------------------------
-   InTakeWise case study
+   Expandable backend examples
 ----------------------------- */
 .engineering-notes {
+  --inset: clamp(1.15rem, 3vw, 2rem);
+  width: 100%;
+  min-width: 0;
   border-top: 1px solid var(--border);
   scroll-margin-top: var(--scroll-offset);
+}
+
+.project-card .engineering-notes {
+  --inset: clamp(1.15rem, 3vw, 1.65rem);
 }
 
 .engineering-notes summary {
@@ -815,18 +828,21 @@ p.project-overview {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.2rem clamp(1.15rem, 3vw, 2rem);
+  padding: 1.2rem var(--inset);
   cursor: pointer;
   list-style: none;
+  scroll-margin: var(--scroll-offset) 0 calc(var(--footer-height) + 1rem);
   font-size: clamp(1.1rem, 2vw, 1.32rem);
   font-weight: 700;
   line-height: 1.3;
+  text-wrap: balance;
 }
 
 .engineering-notes summary::-webkit-details-marker {
   display: none;
 }
 
+.engineering-notes[open] summary,
 .engineering-notes summary:hover,
 .engineering-notes summary:focus-visible {
   background: var(--accent-soft);
@@ -842,22 +858,40 @@ p.project-overview {
   margin: 0 0 0.3rem;
 }
 
-.engineering-notes svg {
+.engineering-notes summary::after {
+  content: "";
   flex: none;
-  color: var(--accent);
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: 0 0.3rem;
+  border: solid var(--accent);
+  border-width: 0 0.16rem 0.16rem 0;
+  transform: translateY(-25%) rotate(45deg);
 }
 
-.engineering-notes[open] svg {
-  transform: rotate(180deg);
+.engineering-notes[open] summary::after {
+  transform: translateY(25%) rotate(225deg);
 }
 
 .engineering-body {
-  padding: 0 clamp(1.15rem, 3vw, 2rem) 1.3rem;
+  padding: 1.2rem var(--inset) 1.3rem;
 }
 
-.engineering-body > p:first-child { 
+.featured-full .engineering-body > p:first-child {
   margin: 0 0 1.4rem;
   font-size: 1.12rem;
+}
+
+.project-card .engineering-body p {
+  margin: 0 0 0.75rem;
+}
+
+.engineering-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.45rem;
 }
 
 .engineering-grid {
@@ -1291,8 +1325,13 @@ p.project-overview {
     font-size: 1.02rem;
   }
 
-  .card-body {
+  .card-body,
+  .project-heading {
     padding: 1.15rem;
+  }
+
+  .featured-logo {
+    height: 6rem;
   }
 
   .proof-grid {
